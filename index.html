@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Audio Control Interface</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="player">
+    <p class="eyebrow">HTML + JavaScript Audio API</p>
+    <h1>PBAkadi's Audio Deck</h1>
+    <p class="intro">
+      Choose any audio file from your device, then control playback with custom buttons, sliders,
+      timing feedback, and keyboard shortcuts.
+    </p>
+
+    <section class="file-row">
+      <label class="custom-file">
+        <span>Load audio file</span>
+        <input id="audioFile" type="file" accept="audio/*">
+      </label>
+      <span class="filename" id="fileName">No file selected</span>
+    </section>
+
+    <div class="wave" id="progressBar" aria-hidden="true"></div>
+
+    <section class="status-row">
+      <div class="stat">
+        <span class="stat-label">Playback</span>
+        <span class="stat-value" id="playbackState">Paused</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timeDisplay">00:00 / 00:00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Speed</span>
+        <span class="stat-value" id="speedDisplay">1.0x</span>
+      </div>
+    </section>
+
+    <section class="control-grid">
+      <button class="primary" id="playBtn" disabled>Play</button>
+      <button id="pauseBtn" disabled>Pause</button>
+      <button id="backBtn" disabled>Back 10s</button>
+      <button id="forwardBtn" disabled>Skip 10s</button>
+      <button class="toggle" id="muteBtn" disabled>Mute</button>
+      <button class="toggle" id="loopBtn" disabled>Loop Off</button>
+    </section>
+
+    <section class="slider-group">
+      <div class="slider-wrap">
+        <div class="slider-label">
+          <span>Seek position</span>
+          <span id="seekValue">0%</span>
+        </div>
+        <input id="seekSlider" type="range" min="0" max="100" value="0" disabled>
+      </div>
+
+      <div class="slider-wrap">
+        <div class="slider-label">
+          <span>Volume</span>
+          <span id="volumeValue">80%</span>
+        </div>
+        <input id="volumeSlider" type="range" min="0" max="100" value="80">
+      </div>
+
+      <div class="slider-wrap">
+        <div class="slider-label">
+          <span>Playback speed</span>
+          <span>Choose a rate</span>
+        </div>
+        <select id="speedSelect">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2.0x</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="tips">
+      Keyboard shortcuts: <strong>Space</strong> play/pause, <strong>Arrow Left</strong> back 10s,
+      <strong>Arrow Right</strong> forward 10s, <strong>M</strong> mute, <strong>L</strong> loop.
+    </p>
+
+    <audio id="audio"></audio>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
